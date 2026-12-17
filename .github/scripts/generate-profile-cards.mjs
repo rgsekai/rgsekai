@@ -282,6 +282,7 @@ async function main() {
 
   const nonProfileRepos = repos.filter(r => r.name.toLowerCase() !== USERNAME.toLowerCase() && !r.fork);
   const latestRepo = nonProfileRepos[0] || repos[0];
+  const topRepo = [...nonProfileRepos].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))[0] || latestRepo;
   const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
 
   const langCounts = new Map();
@@ -302,15 +303,20 @@ async function main() {
 
   const readmePath = "README.md";
   if (fs.existsSync(readmePath) && latestRepo?.html_url) {
-    const readme = fs.readFileSync(readmePath, "utf8");
+    let readme = fs.readFileSync(readmePath, "utf8");
     const stamp = Date.now();
-    const updatedReadme = readme.replace(
+    readme = readme.replace(
       /<!-- LATEST_PROJECT_START -->[\s\S]*?<!-- LATEST_PROJECT_END -->/,
       `<!-- LATEST_PROJECT_START -->\n  <a href="${latestRepo.html_url}">\n    <img src="assets/latest-project.svg?v=${stamp}" width="100%" alt="Currently Working On" />\n  </a>\n  <!-- LATEST_PROJECT_END -->`,
     );
-    if (updatedReadme !== readme) {
-      fs.writeFileSync(readmePath, updatedReadme);
+    if (topRepo?.name && topRepo?.html_url) {
+      const badgeLabel = encodeURIComponent(topRepo.name.replace(/-/g, " ").toUpperCase());
+      readme = readme.replace(
+        /<!-- CREATOR_BADGE_START -->[\s\S]*?<!-- CREATOR_BADGE_END -->/,
+        `<!-- CREATOR_BADGE_START -->\n  <a href="${topRepo.html_url}"><img src="https://img.shields.io/badge/CREATOR_OF-${badgeLabel}-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="${escapeXml(topRepo.name)}" /></a>\n  <!-- CREATOR_BADGE_END -->`,
+      );
     }
+    fs.writeFileSync(readmePath, readme);
   }
   console.log(`Generated binary terminal-profile.svg (${avatarRows.length} rows) and wide latest-project.svg (latest: ${latestRepo?.name})`);
 }

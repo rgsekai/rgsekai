@@ -6,7 +6,7 @@
 
   <!-- LATEST_PROJECT_START -->
   <a href="https://github.com/rgsekai/sekai-tune">
-    <img src="assets/latest-project.svg?v=1797522261125" width="100%" alt="Currently Working On" />
+    <img src="assets/latest-project.svg?v=1797523086107" width="100%" alt="Currently Working On" />
   </a>
   <!-- LATEST_PROJECT_END -->
 
@@ -14,7 +14,9 @@
   <br />
 
   <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
-  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI_TUNE-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="Sekai Tune" /></a>
+  <!-- CREATOR_BADGE_START -->
+  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI%20TUNE-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="sekai-tune" /></a>
+  <!-- CREATOR_BADGE_END -->
 </div>
 
 ---
