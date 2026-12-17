@@ -268,9 +268,8 @@ function renderLatestProjectSvg({ repo }) {
 
   <line x1="28" y1="46" x2="812" y2="46" stroke="#21262d" stroke-width="1"/>
 
-  <!-- Repo Title + Open Link -->
+  <!-- Repo Title -->
   <text x="28" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f8fafc">${name}</text>
-  <text x="812" y="74" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#38bdf8">Open Repository →</text>
 
   <!-- Description -->
   ${descSvg}
@@ -300,6 +299,18 @@ async function main() {
   fs.mkdirSync("assets", { recursive: true });
   fs.writeFileSync(path.join("assets", "terminal-profile.svg"), renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarRows }));
   fs.writeFileSync(path.join("assets", "latest-project.svg"), renderLatestProjectSvg({ repo: latestRepo }));
+
+  const readmePath = "README.md";
+  if (fs.existsSync(readmePath) && latestRepo?.html_url) {
+    const readme = fs.readFileSync(readmePath, "utf8");
+    const updatedReadme = readme.replace(
+      /<!-- LATEST_PROJECT_START -->[\s\S]*?<!-- LATEST_PROJECT_END -->/,
+      `<!-- LATEST_PROJECT_START -->\n  <a href="${latestRepo.html_url}">\n    <img src="assets/latest-project.svg" width="100%" alt="Currently Working On" />\n  </a>\n  <!-- LATEST_PROJECT_END -->`,
+    );
+    if (updatedReadme !== readme) {
+      fs.writeFileSync(readmePath, updatedReadme);
+    }
+  }
   console.log(`Generated binary terminal-profile.svg (${avatarRows.length} rows) and wide latest-project.svg (latest: ${latestRepo?.name})`);
 }
 

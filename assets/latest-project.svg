@@ -32,9 +32,8 @@
 
   <line x1="28" y1="46" x2="812" y2="46" stroke="#21262d" stroke-width="1"/>
 
-  <!-- Repo Title + Open Link -->
+  <!-- Repo Title -->
   <text x="28" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f8fafc">sekai-tune</text>
-  <text x="812" y="74" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#38bdf8">Open Repository →</text>
 
   <!-- Description -->
   <text x="28" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Open-source YouTube Music client for Android with Material 3, synced lyrics, local playback and</text>

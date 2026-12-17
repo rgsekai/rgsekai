@@ -4,9 +4,11 @@
   <br />
   <br />
 
-  <a href="https://github.com/rgsekai?tab=repositories&amp;sort=pushed">
+  <!-- LATEST_PROJECT_START -->
+  <a href="https://github.com/rgsekai/sekai-tune">
     <img src="assets/latest-project.svg" width="100%" alt="Currently Working On" />
   </a>
+  <!-- LATEST_PROJECT_END -->
 
   <br />
   <br />
