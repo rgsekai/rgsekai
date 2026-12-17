@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install image decoders
+        run: npm install --no-save pngjs jpeg-js
+
       - name: Generate terminal and latest project SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

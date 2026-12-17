@@ -1,19 +1,18 @@
-<table>
-  <tr>
-    <td width="55%" align="center" valign="middle">
-      <img src="assets/terminal-profile.svg" width="100%" alt="Dynamic Terminal Profile" />
-    </td>
-    <td width="45%" align="center" valign="middle">
-      <a href="https://github.com/rgsekai?tab=repositories&amp;sort=pushed">
-        <img src="assets/latest-project.svg" width="100%" alt="Latest Project" />
-      </a>
-    </td>
-  </tr>
-</table>
-
 <div align="center">
+  <img src="assets/terminal-profile.svg" width="100%" alt="Dynamic Binary Terminal Profile" />
+
+  <br />
+  <br />
+
   <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
   <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI_TUNE-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Sekai Tune" /></a>
+
+  <br />
+  <br />
+
+  <a href="https://github.com/rgsekai?tab=repositories&amp;sort=pushed">
+    <img src="assets/latest-project.svg" width="100%" alt="Currently Working On" />
+  </a>
 </div>
 
 ---

@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { PNG } from "pngjs";
+import jpeg from "jpeg-js";
 
 const USERNAME = process.env.GITHUB_USERNAME || "rgsekai";
 const TOKEN = process.env.GITHUB_TOKEN || "";
@@ -73,7 +75,64 @@ async function fetchJson(url) {
   return res.json();
 }
 
-function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo }) {
+async function generateBinaryAvatarRows(avatarUrl, cols = 28, rows = 18) {
+  if (!avatarUrl) return [];
+  const separator = avatarUrl.includes("?") ? "&" : "?";
+  const res = await fetch(`${avatarUrl}${separator}s=64`, {
+    headers: { "User-Agent": "rgsekai-profile-generator" },
+  });
+  if (!res.ok) return [];
+
+  const buf = Buffer.from(await res.arrayBuffer());
+  const isPng = buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50;
+
+  let width;
+  let height;
+  let data;
+
+  if (isPng) {
+    const decoded = PNG.sync.read(buf);
+    width = decoded.width;
+    height = decoded.height;
+    data = decoded.data;
+  } else {
+    const decoded = jpeg.decode(buf, { useTArray: true });
+    width = decoded.width;
+    height = decoded.height;
+    data = decoded.data;
+  }
+
+  const lines = [];
+  for (let r = 0; r < rows; r++) {
+    const y = Math.min(height - 1, Math.floor(((r + 0.5) / rows) * height));
+    const segments = [];
+    for (let c = 0; c < cols; c++) {
+      const x = Math.min(width - 1, Math.floor(((c + 0.5) / cols) * width));
+      const idx = (y * width + x) * 4;
+      const alpha = data[idx + 3] / 255;
+      const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) * alpha;
+
+      // Circular mask for GitHub avatar look
+      const nx = (c + 0.5) / cols - 0.5;
+      const ny = (r + 0.5) / rows - 0.5;
+      if (nx * nx + ny * ny > 0.24) {
+        segments.push({ ch: " ", color: "#0b101b" });
+      } else if (lum > 180) {
+        segments.push({ ch: "1", color: "#38bdf8" });
+      } else if (lum > 110) {
+        segments.push({ ch: "1", color: "#1db954" });
+      } else if (lum > 55) {
+        segments.push({ ch: "0", color: "#22c55e" });
+      } else {
+        segments.push({ ch: "0", color: "#1e293b" });
+      }
+    }
+    lines.push(segments);
+  }
+  return lines;
+}
+
+function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarRows }) {
   const login = escapeXml(user.login || USERNAME);
   const name = escapeXml(user.name || "Rinku");
   const repos = user.public_repos ?? 0;
@@ -81,7 +140,18 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo }) {
   const langs = escapeXml(topLanguages.slice(0, 3).join(", ") || "Kotlin, JS");
   const focus = escapeXml(latestRepo?.name || "sekai-tune");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="270" viewBox="0 0 460 270" role="img" aria-label="Dynamic Terminal Profile for ${login}">
+  const avatarSvg = avatarRows
+    .map((row, rowIdx) => {
+      const tspans = row
+        .map(cell => `<tspan fill="${cell.color}">${cell.ch === " " ? "&#160;" : cell.ch}</tspan>`)
+        .join("");
+      return `<text x="24" y="${66 + rowIdx * 12.2}" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">${tspans}</text>`;
+    })
+    .join("\n  ");
+
+  const infoX = 316;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="304" viewBox="0 0 840 304" role="img" aria-label="Dynamic Terminal Profile for ${login}">
   <defs>
     <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0b101b"/>
@@ -89,29 +159,35 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo }) {
     </linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="459" height="269" rx="14" fill="url(#termBg)" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="839" height="303" rx="14" fill="url(#termBg)" stroke="#30363d" stroke-width="1"/>
   <!-- Title bar -->
-  <path d="M1 14.5 A13.5 13.5 0 0 1 14.5 1 H445.5 A13.5 13.5 0 0 1 459 14.5 V34 H1 Z" fill="#161b22"/>
-  <line x1="1" y1="34" x2="459" y2="34" stroke="#30363d" stroke-width="1"/>
+  <path d="M1 14.5 A13.5 13.5 0 0 1 14.5 1 H825.5 A13.5 13.5 0 0 1 839 14.5 V34 H1 Z" fill="#161b22"/>
+  <line x1="1" y1="34" x2="839" y2="34" stroke="#30363d" stroke-width="1"/>
   <circle cx="20" cy="17.5" r="5.5" fill="#ff5f56"/>
   <circle cx="38" cy="17.5" r="5.5" fill="#ffbd2e"/>
   <circle cx="56" cy="17.5" r="5.5" fill="#27c93f"/>
-  <text x="230" y="21.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" fill="#8b949e">${login}@github: ~</text>
+  <text x="420" y="21.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#8b949e">${login}@github: ~</text>
 
-  <!-- Prompt -->
-  <text x="20" y="60" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1db954">❯ <tspan fill="#e2e8f0">neofetch --profile</tspan></text>
+  <!-- Left: Binary Avatar -->
+  ${avatarSvg}
 
-  <!-- Key-Value Terminal Output -->
-  <text x="20" y="88" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">${name} (@${login})</tspan></text>
-  <text x="20" y="110" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">role<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Android &amp; AI-Assisted Builder</tspan></text>
-  <text x="20" y="132" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">building<tspan fill="#64748b">  :</tspan> <tspan fill="#a855f7">${focus}</tspan></text>
-  <text x="20" y="154" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">${langs}</tspan></text>
-  <text x="20" y="176" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">stats<tspan fill="#64748b">     :</tspan> <tspan fill="#f8fafc">${repos} repos  •  ${totalStars} stars  •  ${followers} followers</tspan></text>
-  <text x="20" y="198" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">ai_stack<tspan fill="#64748b">  :</tspan> <tspan fill="#f8fafc">Gemini • Claude • ChatGPT</tspan></text>
-  <text x="20" y="220" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
+  <!-- Vertical divider -->
+  <line x1="294" y1="52" x2="294" y2="282" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Right: Live Profile Info -->
+  <text x="${infoX}" y="66" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#1db954">❯ <tspan fill="#e2e8f0">neofetch --profile</tspan></text>
+  <text x="${infoX}" y="86" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#475569">──────────────────────────────────────────</text>
+
+  <text x="${infoX}" y="110" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">${name} (@${login})</tspan></text>
+  <text x="${infoX}" y="134" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">role<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Android &amp; AI-Assisted Builder</tspan></text>
+  <text x="${infoX}" y="158" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">building<tspan fill="#64748b">  :</tspan> <tspan fill="#a855f7">${focus}</tspan></text>
+  <text x="${infoX}" y="182" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">${langs}</tspan></text>
+  <text x="${infoX}" y="206" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">stats<tspan fill="#64748b">     :</tspan> <tspan fill="#f8fafc">${repos} repos  •  ${totalStars} stars  •  ${followers} followers</tspan></text>
+  <text x="${infoX}" y="230" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">ai_stack<tspan fill="#64748b">  :</tspan> <tspan fill="#f8fafc">Gemini • Claude • ChatGPT</tspan></text>
+  <text x="${infoX}" y="254" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
 
   <!-- Blinking cursor -->
-  <text x="20" y="248" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#1db954">❯ <tspan fill="#e2e8f0">_</tspan>
+  <text x="${infoX}" y="280" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#1db954">❯ <tspan fill="#e2e8f0">_</tspan>
     <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
   </text>
 </svg>`;
@@ -121,8 +197,8 @@ function renderLatestProjectSvg({ repo }) {
   const name = escapeXml(repo?.name || "sekai-tune");
   const descLines = wrapText(
     repo?.description || "Open-source, privacy-focused YouTube Music client for Android.",
-    42,
-    3,
+    96,
+    2,
   ).map(escapeXml);
   const lang = escapeXml(repo?.language || "Kotlin");
   const langColor = LANG_COLORS[repo?.language] || "#A97BFF";
@@ -131,47 +207,44 @@ function renderLatestProjectSvg({ repo }) {
   const updated = escapeXml(formatRelativeDate(repo?.pushed_at));
 
   const descSvg = descLines
-    .map((line, idx) => `<text x="24" y="${120 + idx * 20}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">${line}</text>`)
+    .map((line, idx) => `<text x="28" y="${96 + idx * 20}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">${line}</text>`)
     .join("\n  ");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="270" viewBox="0 0 380 270" role="img" aria-label="Latest Project: ${name}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="156" viewBox="0 0 840 156" role="img" aria-label="Latest Project: ${name}">
   <defs>
     <linearGradient id="projBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1117"/>
       <stop offset="100%" stop-color="#161b22"/>
     </linearGradient>
-    <radialGradient id="projGlow" cx="85%" cy="15%" r="55%">
+    <radialGradient id="projGlow" cx="92%" cy="20%" r="45%">
       <stop offset="0%" stop-color="#a855f7" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="379" height="269" rx="14" fill="url(#projBg)" stroke="#30363d" stroke-width="1"/>
-  <rect x="0.5" y="0.5" width="379" height="269" rx="14" fill="url(#projGlow)"/>
+  <rect x="0.5" y="0.5" width="839" height="155" rx="14" fill="url(#projBg)" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="839" height="155" rx="14" fill="url(#projGlow)"/>
 
-  <!-- Header badge -->
-  <circle cx="30" cy="34" r="4.5" fill="#1db954">
+  <!-- Top row: badge + stats -->
+  <circle cx="34" cy="30" r="4.5" fill="#1db954">
     <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
   </circle>
-  <text x="42" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#1db954">LATEST PROJECT</text>
-  <text x="356" y="38" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#64748b">pushed ${updated}</text>
+  <text x="46" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#1db954">CURRENTLY WORKING ON</text>
 
-  <line x1="24" y1="54" x2="356" y2="54" stroke="#21262d" stroke-width="1"/>
+  <circle cx="560" cy="30" r="5" fill="${langColor}"/>
+  <text x="572" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">${lang}</text>
+  <text x="645" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">★ ${stars}</text>
+  <text x="705" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">⑂ ${forks}</text>
+  <text x="812" y="34" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" fill="#64748b">pushed ${updated}</text>
 
-  <!-- Repo Title -->
-  <text x="24" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">${name}</text>
+  <line x1="28" y1="46" x2="812" y2="46" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Repo Title + Open Link -->
+  <text x="28" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f8fafc">${name}</text>
+  <text x="812" y="74" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#38bdf8">Open Repository →</text>
 
   <!-- Description -->
   ${descSvg}
-
-  <!-- Footer stats -->
-  <line x1="24" y1="212" x2="356" y2="212" stroke="#21262d" stroke-width="1"/>
-  <circle cx="30" cy="238" r="5.5" fill="${langColor}"/>
-  <text x="42" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">${lang}</text>
-
-  <text x="165" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#cbd5e1">★ ${stars}</text>
-  <text x="235" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#cbd5e1">⑂ ${forks}</text>
-  <text x="356" y="242" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#38bdf8">Open Repo →</text>
 </svg>`;
 }
 
@@ -193,10 +266,12 @@ async function main() {
     .sort((a, b) => b[1] - a[1])
     .map(([lang]) => lang);
 
+  const avatarRows = await generateBinaryAvatarRows(user.avatar_url);
+
   fs.mkdirSync("assets", { recursive: true });
-  fs.writeFileSync(path.join("assets", "terminal-profile.svg"), renderTerminalSvg({ user, totalStars, topLanguages, latestRepo }));
+  fs.writeFileSync(path.join("assets", "terminal-profile.svg"), renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarRows }));
   fs.writeFileSync(path.join("assets", "latest-project.svg"), renderLatestProjectSvg({ repo: latestRepo }));
-  console.log(`Generated terminal-profile.svg and latest-project.svg (latest: ${latestRepo?.name})`);
+  console.log(`Generated binary terminal-profile.svg (${avatarRows.length} rows) and wide latest-project.svg (latest: ${latestRepo?.name})`);
 }
 
 main().catch(err => {
