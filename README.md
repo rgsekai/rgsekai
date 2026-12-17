@@ -29,9 +29,8 @@ I love bringing ideas to life, building projects, and exploring the endless poss
 ---
 
 ### 🎧 Coding Playlist
-* <a href="https://open.spotify.com/user/31wzmumwihuhnt4umx7kmyxaokjq?si=34d4ebeed8174bbb" target="_blank"><img src="https://img.shields.io/badge/Spotify-1ED760?style=flat&logo=spotify&logoColor=white" alt="Spotify" height="20"/></a> Currently vibing to my favorite tracks while building.
 
-![Sekai Tune Now Playing](https://sekai-tune.onrender.com/now-playing/st_25fca7b643614afd.svg?theme=dark)
+[![Sekai Tune Now Playing](https://sekai-tune.onrender.com/now-playing/st_25fca7b643614afd.svg?theme=dark)](https://github.com/rgsekai/sekai-tune)
 
 <br/>
 
