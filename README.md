@@ -1,46 +1,20 @@
-<div align="center">
-  <img src="assets/banner.svg" width="100%" alt="Rinku (rgsekai) Banner" />
-
-  <br />
-  <br />
-
-  <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
-  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI_TUNE-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Sekai Tune" /></a>
-</div>
-
----
-
-### 🎯 About Me
-
 <table>
   <tr>
-    <td width="58%" valign="top">
-
-```ts
-const rgsekai = {
-  name: "Rinku",
-  role: "Android & AI-Assisted Builder",
-  motto: "Code for fun || Build for all",
-  building: [
-    "Sekai Tune (Open-Source Music Client)",
-    "AI-Powered Workflows & Tools"
-  ],
-  stack: {
-    mobile: ["Kotlin", "Jetpack Compose", "Media3"],
-    backend: ["Node.js", "Firebase", "Express"],
-    ai: ["Gemini", "Claude", "ChatGPT"]
-  }
-};
-```
-
-> *"I love bringing ideas to life, building projects, and exploring the endless possibilities of coding alongside AI tools."*
-
-  </td>
-    <td width="42%" align="center" valign="middle">
-      <img src="assets/coding-vibe.svg" width="100%" alt="Coding Vibe" />
+    <td width="55%" align="center" valign="middle">
+      <img src="assets/terminal-profile.svg" width="100%" alt="Dynamic Terminal Profile" />
+    </td>
+    <td width="45%" align="center" valign="middle">
+      <a href="https://github.com/rgsekai?tab=repositories&amp;sort=pushed">
+        <img src="assets/latest-project.svg" width="100%" alt="Latest Project" />
+      </a>
     </td>
   </tr>
 </table>
+
+<div align="center">
+  <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
+  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI_TUNE-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Sekai Tune" /></a>
+</div>
 
 ---
 
