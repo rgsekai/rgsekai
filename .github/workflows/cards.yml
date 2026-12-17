@@ -2,11 +2,13 @@ name: GitHub-Profile-Summary-Cards
 
 on:
   schedule:
+    # Executes every 12 hours
     - cron: "0 */12 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
+
+concurrency:
+  group: profile-main-updates
+  cancel-in-progress: false
 
 jobs:
   build:
