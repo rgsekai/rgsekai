@@ -4,15 +4,15 @@
   <br />
   <br />
 
-  <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
-  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI_TUNE-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Sekai Tune" /></a>
-
-  <br />
-  <br />
-
   <a href="https://github.com/rgsekai?tab=repositories&amp;sort=pushed">
     <img src="assets/latest-project.svg" width="100%" alt="Currently Working On" />
   </a>
+
+  <br />
+  <br />
+
+  <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
+  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI_TUNE-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="Sekai Tune" /></a>
 </div>
 
 ---
@@ -47,13 +47,13 @@
 ### 📊 GitHub Analytics
 
 <div align="center">
-  <img src="profile-summary-card-output/tokyonight/0-profile-details.svg" width="100%" alt="Profile Details" />
+  <img src="profile-summary-card-output/github_dark/0-profile-details.svg" width="100%" alt="Profile Details" />
   <br />
-  <img src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="49%" alt="Top Languages by Repo" />
-  <img src="profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="49%" alt="Top Languages by Commit" />
+  <img src="profile-summary-card-output/github_dark/1-repos-per-language.svg" width="49%" alt="Top Languages by Repo" />
+  <img src="profile-summary-card-output/github_dark/2-most-commit-language.svg" width="49%" alt="Top Languages by Commit" />
   <br />
-  <img src="profile-summary-card-output/tokyonight/3-stats.svg" width="49%" alt="GitHub Stats" />
-  <img src="profile-summary-card-output/tokyonight/4-productive-time.svg" width="49%" alt="Productive Time" />
+  <img src="profile-summary-card-output/github_dark/3-stats.svg" width="49%" alt="GitHub Stats" />
+  <img src="profile-summary-card-output/github_dark/4-productive-time.svg" width="49%" alt="Productive Time" />
 </div>
 
 ---

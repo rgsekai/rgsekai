@@ -56,7 +56,7 @@ function formatRelativeDate(iso) {
 }
 
 const LANG_COLORS = {
-  Kotlin: "#A97BFF",
+  Kotlin: "#38bdf8",
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",
   Java: "#b07219",
@@ -64,7 +64,7 @@ const LANG_COLORS = {
   Rust: "#dea584",
   Shell: "#89e051",
   HTML: "#e34c26",
-  CSS: "#563d7c",
+  CSS: "#38bdf8",
 };
 
 async function fetchJson(url) {
@@ -237,17 +237,22 @@ function renderLatestProjectSvg({ repo }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="156" viewBox="0 0 840 156" role="img" aria-label="Latest Project: ${name}">
   <defs>
     <linearGradient id="projBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#161b22"/>
+      <stop offset="0%" stop-color="#0b111a"/>
+      <stop offset="100%" stop-color="#131d2c"/>
     </linearGradient>
-    <radialGradient id="projGlow" cx="92%" cy="20%" r="45%">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    <radialGradient id="projGlow" cx="92%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#1db954" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1db954" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="projGlowLeft" cx="8%" cy="85%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="839" height="155" rx="14" fill="url(#projBg)" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="839" height="155" rx="14" fill="url(#projBg)" stroke="#263547" stroke-width="1"/>
   <rect x="0.5" y="0.5" width="839" height="155" rx="14" fill="url(#projGlow)"/>
+  <rect x="0.5" y="0.5" width="839" height="155" rx="14" fill="url(#projGlowLeft)"/>
 
   <!-- Top row: badge + stats -->
   <circle cx="34" cy="30" r="4.5" fill="#1db954">
