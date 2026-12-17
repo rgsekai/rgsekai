@@ -303,9 +303,10 @@ async function main() {
   const readmePath = "README.md";
   if (fs.existsSync(readmePath) && latestRepo?.html_url) {
     const readme = fs.readFileSync(readmePath, "utf8");
+    const stamp = Date.now();
     const updatedReadme = readme.replace(
       /<!-- LATEST_PROJECT_START -->[\s\S]*?<!-- LATEST_PROJECT_END -->/,
-      `<!-- LATEST_PROJECT_START -->\n  <a href="${latestRepo.html_url}">\n    <img src="assets/latest-project.svg" width="100%" alt="Currently Working On" />\n  </a>\n  <!-- LATEST_PROJECT_END -->`,
+      `<!-- LATEST_PROJECT_START -->\n  <a href="${latestRepo.html_url}">\n    <img src="assets/latest-project.svg?v=${stamp}" width="100%" alt="Currently Working On" />\n  </a>\n  <!-- LATEST_PROJECT_END -->`,
     );
     if (updatedReadme !== readme) {
       fs.writeFileSync(readmePath, updatedReadme);
