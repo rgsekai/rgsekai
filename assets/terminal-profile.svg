@@ -56,19 +56,12 @@
   <line x1="294" y1="52" x2="294" y2="282" stroke="#21262d" stroke-width="1"/>
 
   <!-- Right: Live Profile Info -->
-  <text x="316" y="66" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#1db954">❯ <tspan fill="#e2e8f0">neofetch --profile</tspan></text>
-  <text x="316" y="86" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#475569">──────────────────────────────────────────</text>
-
-  <text x="316" y="110" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Rinku (@rgsekai)</tspan></text>
-  <text x="316" y="134" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">role<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Android &amp; AI-Assisted Builder</tspan></text>
-  <text x="316" y="158" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">building<tspan fill="#64748b">  :</tspan> <tspan fill="#a855f7">sekai-tune</tspan></text>
-  <text x="316" y="182" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">Kotlin, JavaScript, Rust</tspan></text>
-  <text x="316" y="206" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">stats<tspan fill="#64748b">     :</tspan> <tspan fill="#f8fafc">5 repos  •  105 stars  •  5 followers</tspan></text>
-  <text x="316" y="230" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">ai_stack<tspan fill="#64748b">  :</tspan> <tspan fill="#f8fafc">Gemini • Claude • ChatGPT</tspan></text>
-  <text x="316" y="254" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
+  <text x="316" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Rinku (@rgsekai)</tspan></text>
+  <text x="316" y="150" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">Kotlin, JavaScript, Rust</tspan></text>
+  <text x="316" y="182" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
 
   <!-- Blinking cursor -->
-  <text x="316" y="280" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#1db954">❯ <tspan fill="#e2e8f0">_</tspan>
+  <text x="316" y="224" font-family="'SFMono-Regular', Consolas, monospace" font-size="15" fill="#1db954">❯ <tspan fill="#e2e8f0">_</tspan>
     <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
   </text>
 </svg>

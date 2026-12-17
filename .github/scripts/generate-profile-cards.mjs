@@ -206,19 +206,12 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarR
   <line x1="294" y1="52" x2="294" y2="282" stroke="#21262d" stroke-width="1"/>
 
   <!-- Right: Live Profile Info -->
-  <text x="${infoX}" y="66" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#1db954">❯ <tspan fill="#e2e8f0">neofetch --profile</tspan></text>
-  <text x="${infoX}" y="86" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#475569">──────────────────────────────────────────</text>
-
-  <text x="${infoX}" y="110" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">${name} (@${login})</tspan></text>
-  <text x="${infoX}" y="134" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">role<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Android &amp; AI-Assisted Builder</tspan></text>
-  <text x="${infoX}" y="158" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">building<tspan fill="#64748b">  :</tspan> <tspan fill="#a855f7">${focus}</tspan></text>
-  <text x="${infoX}" y="182" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">${langs}</tspan></text>
-  <text x="${infoX}" y="206" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">stats<tspan fill="#64748b">     :</tspan> <tspan fill="#f8fafc">${repos} repos  •  ${totalStars} stars  •  ${followers} followers</tspan></text>
-  <text x="${infoX}" y="230" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">ai_stack<tspan fill="#64748b">  :</tspan> <tspan fill="#f8fafc">Gemini • Claude • ChatGPT</tspan></text>
-  <text x="${infoX}" y="254" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
+  <text x="${infoX}" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">${name} (@${login})</tspan></text>
+  <text x="${infoX}" y="150" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">${langs}</tspan></text>
+  <text x="${infoX}" y="182" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
 
   <!-- Blinking cursor -->
-  <text x="${infoX}" y="280" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#1db954">❯ <tspan fill="#e2e8f0">_</tspan>
+  <text x="${infoX}" y="224" font-family="'SFMono-Regular', Consolas, monospace" font-size="15" fill="#1db954">❯ <tspan fill="#e2e8f0">_</tspan>
     <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
   </text>
 </svg>`;
@@ -262,10 +255,10 @@ function renderLatestProjectSvg({ repo }) {
   </circle>
   <text x="46" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#1db954">CURRENTLY WORKING ON</text>
 
-  <circle cx="560" cy="30" r="5" fill="${langColor}"/>
-  <text x="572" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">${lang}</text>
-  <text x="645" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">★ ${stars}</text>
-  <text x="705" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">⑂ ${forks}</text>
+  <circle cx="510" cy="30" r="5" fill="${langColor}"/>
+  <text x="522" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">${lang}</text>
+  <text x="595" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">★ ${stars}</text>
+  <text x="655" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">⑂ ${forks}</text>
   <text x="812" y="34" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" fill="#64748b">pushed ${updated}</text>
 
   <line x1="28" y1="46" x2="812" y2="46" stroke="#21262d" stroke-width="1"/>
