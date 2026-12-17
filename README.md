@@ -28,7 +28,7 @@ I love bringing ideas to life, building projects, and exploring the endless poss
 
 ---
 
-### 🎧 Coding Playlist
+### 🎧 Currently Vibing
 
 [![Sekai Tune Now Playing](https://sekai-tune.onrender.com/now-playing/st_25fca7b643614afd.svg?theme=dark)](https://github.com/rgsekai/sekai-tune)
 
