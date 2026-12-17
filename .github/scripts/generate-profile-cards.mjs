@@ -145,9 +145,15 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarR
       const tspans = row
         .map(cell => `<tspan fill="${cell.color}">${cell.ch === " " ? "&#160;" : cell.ch}</tspan>`)
         .join("");
-      return `<text x="24" y="${66 + rowIdx * 12.2}" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">${tspans}</text>`;
+      const delay = (rowIdx * 0.12).toFixed(2);
+      return `<text x="24" y="${66 + rowIdx * 12.2}" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">${tspans}<animate attributeName="opacity" values="1;0.42;1" dur="2.8s" begin="${delay}s" repeatCount="indefinite"/></text>`;
     })
     .join("\n  ");
+
+  const scannerOverlay = `<rect x="24" y="56" width="248" height="2" rx="1" fill="#38bdf8" opacity="0.55">
+    <animate attributeName="y" values="56;276;56" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.2;0.7;0.2" dur="4.2s" repeatCount="indefinite"/>
+  </rect>`;
 
   const infoX = 316;
 
@@ -170,6 +176,7 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarR
 
   <!-- Left: Binary Avatar -->
   ${avatarSvg}
+  ${scannerOverlay}
 
   <!-- Vertical divider -->
   <line x1="294" y1="52" x2="294" y2="282" stroke="#21262d" stroke-width="1"/>
