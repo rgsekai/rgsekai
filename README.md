@@ -36,28 +36,9 @@ I love bringing ideas to life, building projects, and exploring the endless poss
 
 ---
 
-### 🐍 Contribution Activity
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rgsekai/rgsekai/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rgsekai/rgsekai/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/rgsekai/rgsekai/output/github-contribution-grid-snake.svg">
-</picture>
-
-<br/>
-
-### 💣 Bomberman Contribution Activity
+### 💣 Contribution Activity
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rgsekai/rgsekai/arcade-output/bomberman-contribution-graph-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rgsekai/rgsekai/arcade-output/bomberman-contribution-graph.svg">
   <img alt="bomberman contribution graph" src="https://raw.githubusercontent.com/rgsekai/rgsekai/arcade-output/bomberman-contribution-graph.svg">
 </picture>
-
-<br/>
-
-### 🚀 Galaga Contribution Activity
-<img alt="galaga contribution graph" src="https://raw.githubusercontent.com/rgsekai/rgsekai/arcade-output/galaga-contribution-graph.svg">
-
-<br/>
-
-### 🌳 Growing Bonsai Tree
-<img src="output/bonsai-growth.gif" width="384" alt="My Git Bonsai Timelapse" />
