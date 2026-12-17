@@ -140,20 +140,39 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarR
   const langs = escapeXml(topLanguages.slice(0, 3).join(", ") || "Kotlin, JS");
   const focus = escapeXml(latestRepo?.name || "sekai-tune");
 
+  const rainColumns = [
+    { x: 26, dur: 2.6, delay: 0.0, opacity: 0.30, color: "#1db954", bits: "101101001101" },
+    { x: 48, dur: 3.4, delay: 0.9, opacity: 0.22, color: "#38bdf8", bits: "011010110010" },
+    { x: 70, dur: 2.9, delay: 0.4, opacity: 0.26, color: "#1db954", bits: "110010101101" },
+    { x: 92, dur: 3.8, delay: 1.5, opacity: 0.20, color: "#22c55e", bits: "001101011001" },
+    { x: 114, dur: 2.5, delay: 0.7, opacity: 0.25, color: "#38bdf8", bits: "101011001011" },
+    { x: 136, dur: 3.2, delay: 1.8, opacity: 0.22, color: "#1db954", bits: "010110100110" },
+    { x: 158, dur: 2.8, delay: 0.2, opacity: 0.24, color: "#22c55e", bits: "110100110101" },
+    { x: 180, dur: 3.6, delay: 1.1, opacity: 0.20, color: "#38bdf8", bits: "001011011010" },
+    { x: 202, dur: 2.7, delay: 1.6, opacity: 0.26, color: "#1db954", bits: "100110101100" },
+    { x: 224, dur: 3.3, delay: 0.5, opacity: 0.22, color: "#22c55e", bits: "011001011011" },
+    { x: 246, dur: 2.9, delay: 1.3, opacity: 0.28, color: "#38bdf8", bits: "110101001010" },
+    { x: 268, dur: 3.5, delay: 0.8, opacity: 0.24, color: "#1db954", bits: "010011010110" },
+  ];
+
+  const binaryRainSvg = rainColumns
+    .map(col => {
+      const bitNodes = col.bits
+        .split("")
+        .map((bit, idx) => `<text x="${col.x}" y="${idx * 18}" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="${col.color}" opacity="${col.opacity}">${bit}</text>`)
+        .join("");
+      return `<g>${bitNodes}<animateTransform attributeName="transform" type="translate" from="0 -180" to="0 310" dur="${col.dur}s" begin="-${col.delay}s" repeatCount="indefinite"/></g>`;
+    })
+    .join("\n    ");
+
   const avatarSvg = avatarRows
     .map((row, rowIdx) => {
       const tspans = row
         .map(cell => `<tspan fill="${cell.color}">${cell.ch === " " ? "&#160;" : cell.ch}</tspan>`)
         .join("");
-      const delay = (rowIdx * 0.12).toFixed(2);
-      return `<text x="24" y="${66 + rowIdx * 12.2}" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">${tspans}<animate attributeName="opacity" values="1;0.42;1" dur="2.8s" begin="${delay}s" repeatCount="indefinite"/></text>`;
+      return `<text x="24" y="${66 + rowIdx * 12.2}" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">${tspans}</text>`;
     })
     .join("\n  ");
-
-  const scannerOverlay = `<rect x="24" y="56" width="248" height="2" rx="1" fill="#38bdf8" opacity="0.55">
-    <animate attributeName="y" values="56;276;56" dur="4.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.2;0.7;0.2" dur="4.2s" repeatCount="indefinite"/>
-  </rect>`;
 
   const infoX = 316;
 
@@ -163,6 +182,9 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarR
       <stop offset="0%" stop-color="#0b101b"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
+    <clipPath id="rainClip">
+      <rect x="12" y="38" width="276" height="258" rx="8"/>
+    </clipPath>
   </defs>
 
   <rect x="0.5" y="0.5" width="839" height="303" rx="14" fill="url(#termBg)" stroke="#30363d" stroke-width="1"/>
@@ -174,9 +196,11 @@ function renderTerminalSvg({ user, totalStars, topLanguages, latestRepo, avatarR
   <circle cx="56" cy="17.5" r="5.5" fill="#27c93f"/>
   <text x="420" y="21.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#8b949e">${login}@github: ~</text>
 
-  <!-- Left: Binary Avatar -->
+  <!-- Left: Falling Binary Rain + Binary Avatar -->
+  <g clip-path="url(#rainClip)">
+    ${binaryRainSvg}
+  </g>
   ${avatarSvg}
-  ${scannerOverlay}
 
   <!-- Vertical divider -->
   <line x1="294" y1="52" x2="294" y2="282" stroke="#21262d" stroke-width="1"/>
