@@ -42,7 +42,7 @@
 
 <div align="center">
   <a href="https://github.com/rgsekai/sekai-tune">
-    <img src="https://sekai-tune.onrender.com/now-playing/st_25fca7b643614afd.svg?theme=dark" alt="Sekai Tune Now Playing" />
+    <img src="https://sekai-tune.onrender.com/now-playing/TwDPVPNcw8bxwq1De8s2MlE5ETi1.svg?theme=dark" alt="Sekai Tune Now Playing" />
   </a>
 </div>
 
