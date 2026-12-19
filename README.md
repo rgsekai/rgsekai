@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/terminal-profile.svg" width="100%" alt="Dynamic Binary Terminal Profile" />
+  <img src="https://sekaitune.vercel.app/api/profile-terminal?username=rgsekai" width="100%" alt="Dynamic Binary Terminal Profile" />
 
   <br />
   <br />
@@ -9,14 +9,6 @@
     <img src="assets/latest-project.svg?v=1797629499035" width="100%" alt="Currently Working On" />
   </a>
   <!-- LATEST_PROJECT_END -->
-
-  <br />
-  <br />
-
-  <img src="https://komarev.com/ghpvc/?username=rgsekai&style=for-the-badge&color=1db954&label=PROFILE+VIEWS" alt="Profile Views" />
-  <!-- CREATOR_BADGE_START -->
-  <a href="https://github.com/rgsekai/sekai-tune"><img src="https://img.shields.io/badge/CREATOR_OF-SEKAI%20TUNE-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="sekai-tune" /></a>
-  <!-- CREATOR_BADGE_END -->
 </div>
 
 ---
