@@ -1,45 +1,54 @@
 #!/usr/bin/env python3
-"""Inject subtle CSS animations into github-profile-summary-cards SVGs."""
+"""Inject slow, continuous subtle CSS animations into github-profile-summary-cards SVGs."""
 
 import glob
 import os
 import re
 
-ANIMATION_CSS = """
-/* gpsc-subtle-anim */
-@keyframes gpscFadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes gpscReveal {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes gpscPulse {
-  0%, 100% { opacity: 0.9; }
-  50% { opacity: 1; }
-}
-.gpsc-item {
-  opacity: 0;
-  animation: gpscFadeIn 0.55s ease-out forwards;
-  animation-delay: calc(var(--gpsc-i, 0) * 90ms);
-}
-.gpsc-reveal {
+MARKER_START = "/* gpsc-subtle-anim */"
+MARKER_END = "/* /gpsc-subtle-anim */"
+
+ANIMATION_CSS = f"""
+{MARKER_START}
+@keyframes gpscItemPulse {{
+  0%, 100% {{ opacity: 0.78; }}
+  50% {{ opacity: 1; }}
+}}
+@keyframes gpscChartBreath {{
+  0%, 100% {{ opacity: 0.75; transform: scaleY(0.96); }}
+  50% {{ opacity: 1; transform: scaleY(1); }}
+}}
+@keyframes gpscReveal {{
+  0% {{ transform: scaleX(0.05); opacity: 0.5; }}
+  35%, 85% {{ transform: scaleX(1); opacity: 1; }}
+  100% {{ transform: scaleX(0.05); opacity: 0.5; }}
+}}
+.gpsc-item {{
+  animation: gpscItemPulse 6s ease-in-out infinite;
+  animation-delay: calc(var(--gpsc-i, 0) * 350ms);
+}}
+.gpsc-reveal {{
   transform-box: fill-box;
   transform-origin: left center;
-  animation: gpscReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.gpsc-chart {
-  animation: gpscPulse 4s ease-in-out infinite;
-}
+  animation: gpscReveal 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}}
+.gpsc-chart {{
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: gpscChartBreath 5.5s ease-in-out infinite;
+}}
+{MARKER_END}
 """
 
 
 def inject(path: str) -> bool:
     with open(path, "r", encoding="utf-8") as f:
         svg = f.read()
-    if "/* gpsc-subtle-anim */" in svg:
-        return False
+    svg = re.sub(
+        r"\n?/\* gpsc-subtle-anim \*/[\s\S]*?(?:/\* /gpsc-subtle-anim \*/\n?|(?=</style>))",
+        "",
+        svg,
+    )
     updated, count = re.subn(r"</style>", ANIMATION_CSS + "</style>", svg, count=1)
     if count == 0:
         updated, count = re.subn(
