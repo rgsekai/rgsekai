@@ -6,7 +6,7 @@
 
   <!-- LATEST_PROJECT_START -->
   <a href="https://github.com/rgsekai/sekai-tune">
-    <img src="assets/latest-project.svg?v=1797663091784" width="100%" alt="Currently Working On" />
+    <img src="assets/latest-project.svg?v=1797663725290" width="100%" alt="Currently Working On" />
   </a>
   <!-- LATEST_PROJECT_END -->
 </div>
