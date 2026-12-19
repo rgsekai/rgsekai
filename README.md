@@ -9,13 +9,6 @@
     <img src="assets/latest-project.svg?v=1797662573797" width="100%" alt="Currently Working On" />
   </a>
   <!-- LATEST_PROJECT_END -->
-
-  <br />
-  <br />
-
-  <a href="https://sekaitune.vercel.app"><img src="https://img.shields.io/badge/Website-sekaitune.vercel.app-0284c7?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" /></a>
-  <a href="https://github.com/rgsekai"><img src="https://img.shields.io/badge/GitHub-@rgsekai-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://github.com/rgsekai/sekai-tune/releases/latest"><img src="https://img.shields.io/badge/Download-Sekai%20Tune-1db954?style=for-the-badge&logo=android&logoColor=white" alt="Download Sekai Tune" /></a>
 </div>
 
 ---
