@@ -92,7 +92,7 @@ def animate_stats(svg: str, hold_seconds: int = 40) -> str:
 
     def replace_stat_num(m: re.Match) -> str:
         nonlocal css, counter_idx
-        attrs_before = m.group(1)
+        attrs_before = re.sub(r'(?<![\w-])class="[^"]*"', "", m.group(1)).strip()
         num_str = m.group(2).strip()
         if not num_str.isdigit():
             return m.group(0)
