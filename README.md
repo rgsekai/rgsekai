@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://sekaitune.vercel.app/api/profile-terminal?username=rgsekai" width="100%" alt="Dynamic Binary Terminal Profile" />
+  <img src="https://sekainest.sekainest.workers.dev/api/profile-terminal?username=rgsekai" width="100%" alt="Dynamic Binary Terminal Profile" />
 
   <br />
   <br />
@@ -58,7 +58,7 @@
   <img src="profile-summary-card-output/github_dark/4-productive-time.svg" width="49%" alt="Productive Time" />
   <br />
   <br />
-  <img src="https://sekaitune.vercel.app/api/streak-card?user=rgsekai" alt="GitHub Streak" />
+  <img src="https://sekainest.sekainest.workers.dev/api/streak-card?user=rgsekai" alt="GitHub Streak" />
 </div>
 
 ---
