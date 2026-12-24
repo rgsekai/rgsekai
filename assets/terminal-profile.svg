@@ -57,7 +57,7 @@
 
   <!-- Right: Live Profile Info -->
   <text x="316" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">user<tspan fill="#64748b">      :</tspan> <tspan fill="#f8fafc">Rinku (@rgsekai)</tspan></text>
-  <text x="316" y="150" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">Kotlin, JavaScript, Rust</tspan></text>
+  <text x="316" y="150" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">languages<tspan fill="#64748b"> :</tspan> <tspan fill="#f8fafc">Kotlin, Rust, JavaScript</tspan></text>
   <text x="316" y="182" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#38bdf8">motto<tspan fill="#64748b">     :</tspan> <tspan fill="#1db954">"Code for fun || Build for all"</tspan></text>
 
   <!-- Blinking cursor -->
